@@ -1,0 +1,34 @@
+
+@if (taskList.length > 0) {
+<section>
+
+
+    
+         @for (item of taskList; track $index){
+
+    <ul>
+         
+        <li>
+           
+            <input type="checkbox" [(ngModel)] ="item.checked" > 
+            <input type="text" [(ngModel)] = "item.task">
+
+           
+
+            
+            <button (click)="deleteItensList($index)">
+                <img src="icon/trash.svg" alt="">
+            </button>
+        </li>
+    
+    </ul>
+}
+</section>
+}@else {
+
+<section id="loading">
+        
+  </section>
+}
+<app-todo-input-add-itens (emitItemTaskList)="setTaskList($event)"></app-todo-input-add-itens>
+<app-todo-button-delete-all (click)="deleteAllList()"></app-todo-button-delete-all>
